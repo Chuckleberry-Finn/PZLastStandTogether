@@ -67,7 +67,7 @@ function zone.saveState()
     }
 
     local path = _internal.getSavePath("lastStandTogether", zone.stateFile)
-    local writer = getFileWriter(path, true, false)
+    local writer = zone.highscore.openWriter(path)
     if not writer then print("[LastStandTogether] ERROR: Could not write "..path) return end
     writer:write(_internal.jsonEncode(state))
     writer:close()
@@ -76,7 +76,7 @@ end
 
 function zone.deleteStateFile()
     local path = _internal.getSavePath("lastStandTogether", zone.stateFile)
-    local writer = getFileWriter(path, true, false)
+    local writer = zone.highscore.openWriter(path)
     if writer then
         writer:write("")
         writer:close()
@@ -88,7 +88,7 @@ function zone.loadState()
     if isClient() and not isServer() then return nil end
 
     local path = _internal.getSavePath("lastStandTogether", zone.stateFile)
-    local reader = getFileReader(path, false)
+    local reader = zone.highscore.openReader(path)
     if not reader then return nil end
 
     local lines = {}

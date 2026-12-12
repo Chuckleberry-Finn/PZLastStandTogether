@@ -313,6 +313,18 @@ function highscore.checkTopWave(wave)
 end
 
 
+function highscore.openReader(path)
+    if getModStorage then return getModStorage():reader(path) end
+    return getFileReader(path, false)
+end
+
+
+function highscore.openWriter(path)
+    if getModStorage then return getModStorage():writer(path) end
+    return getFileWriter(path, true, false)
+end
+
+
 function highscore.save()
     if isClient() then return end
     if not highscore.crowned then return end
@@ -323,7 +335,7 @@ function highscore.save()
     }
 
     local path = _internal.getSavePath("lastStandTogether", "LastStandTogether_HighScores.json")
-    local writer = getFileWriter(path, true, false)
+    local writer = highscore.openWriter(path)
     if not writer then print("[LastStandTogether] ERROR: Could not write "..path) return end
     writer:write(_internal.jsonEncode(data))
     writer:close()
@@ -335,7 +347,7 @@ function highscore.load()
     if isClient() then return end
 
     local path = _internal.getSavePath("lastStandTogether", "LastStandTogether_HighScores.json")
-    local reader = getFileReader(path, false)
+    local reader = highscore.openReader(path)
     if not reader then return end
 
     local lines = {}
@@ -355,6 +367,7 @@ function highscore.load()
     highscore.crowned = highscore.crowned or {}
     highscore.crowned.topKills = data.topKills or {}
     highscore.crowned.topWave = data.topWave or {}
+    if getModStorage then highscore.save() end
 end
 
 

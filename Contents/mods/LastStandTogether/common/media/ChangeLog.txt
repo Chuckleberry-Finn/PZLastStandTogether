@@ -292,3 +292,8 @@ HOTFIX: Issue with scheduler in MP (tested SP more thoroughly, apologies).
 - Fix: Mannequins ignored for shop placement (marz, etsar)
 - Added session-ID tracking and which wipes players' inventories from previous games
 [ ------ ]
+
+[ 12/12/26 ]
+- High scores and saved game state now use the new mod storage API when the game provides it.
+- Existing high scores in Zomboid/Lua/ are copied to Zomboid/mod_storage/laststandtogether/ when loaded.
+[ ------ ]
